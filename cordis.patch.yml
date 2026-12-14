@@ -1,0 +1,7 @@
+- insert:
+    - id: memory-capsule
+      name: '@local/dsh-memory-capsule'
+      config:
+        trigger: 提取记忆
+        maxEntries: 24
+        maxChars: 1600
