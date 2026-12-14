@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "Memory capsule",
-    "description": "Say “提取记忆” (extract memory) and the agent summarizes the whole conversation into one short note, saves it, and shows you the summary. Latest notes appear automatically in every new conversation; older ones are reachable with memory_search. Notes are written only when you ask, never in the background, and stay on this device under ~/.dsh/memory. The injected index is capped by maxEntries and maxChars. The trigger phrase, storage directory and caps are configurable."
+    "description": "Say “提取记忆” (extract memory) and the agent summarizes the whole conversation into one short note, saves it, and shows you the summary. Latest notes appear automatically in every new conversation; older ones are reachable with memory_capsule_search. Notes are written only when you ask, never in the background, and stay on this device under ~/.dsh/memory. The injected index is capped by maxEntries and maxChars. The trigger phrase, storage directory and caps are configurable."
   }
 }

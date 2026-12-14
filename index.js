@@ -44,11 +44,11 @@ function buildPolicy(config) {
   const trigger = config.trigger
   return `## Memory capsule
 You have a small persistent memory that survives across conversations on this device.
-- When the user says "${trigger}" (or "extract memory"), summarize THIS conversation and save it. Call memory_save exactly once with a note covering: what the user wanted, what was decided or produced, important details, and what remains open. Then show the same summary in your reply.
-- Also call memory_save when the user otherwise asks you to remember something or to compress the conversation ("记住…", "存一下", "remember this"), and when they explicitly state a durable preference they want kept.
+- When the user says "${trigger}" (or "extract memory"), summarize THIS conversation and save it. Call memory_capsule_save exactly once with a note covering: what the user wanted, what was decided or produced, important details, and what remains open. Then show the same summary in your reply.
+- Also call memory_capsule_save when the user otherwise asks you to remember something or to compress the conversation ("记住…", "存一下", "remember this"), and when they explicitly state a durable preference they want kept.
 - Distill, do not transcribe. A "${trigger}" summary may run to about 800 characters; other notes about 400. Drop greetings, tool logs, and repeated context.
 - Title: at most 24 characters, naming the topic rather than the session. Reuse an exact title to revise a note instead of adding a near-duplicate.
-- Tags: 1-4 short topic words. Newest notes appear in the injected index automatically; use memory_search for older ones and memory_read for the full text.
+- Tags: 1-4 short topic words. Newest notes appear in the injected index automatically; use memory_capsule_search for older ones and memory_capsule_read for the full text.
 - Never store passwords, API keys, tokens, or other credentials.`
 }
 
@@ -198,8 +198,8 @@ function renderIndex(config) {
     used += line.length + 1
   }
   const hidden = entries.length - lines.length
-  const more = hidden > 0 ? `\n(${hidden} older ${hidden === 1 ? 'note is' : 'notes are'} not shown; use memory_search.)` : ''
-  return 'Memory capsule: durable notes from earlier conversations on this device. Open one with memory_read(id).\n'
+  const more = hidden > 0 ? `\n(${hidden} older ${hidden === 1 ? 'note is' : 'notes are'} not shown; use memory_capsule_search.)` : ''
+  return 'Memory capsule: durable notes from earlier conversations on this device. Open one with memory_capsule_read(id).\n'
     + `${lines.join('\n')}${more}`
 }
 
@@ -240,7 +240,7 @@ function normalizeTags(value) {
 
 function registerTools(ctx, config) {
   ctx.tools.register(textTool({
-    name: 'memory_save',
+    name: 'memory_capsule_save',
     description: 'Save one compact, durable note distilled from the current conversation so a later conversation can use it. Call this when the user says the configured extract phrase (default "提取记忆") or otherwise asks you to remember or compress this conversation; for the extract phrase, summarize the whole conversation in one note. Reusing an existing title updates that note instead of duplicating it.',
     parameters: {
       type: 'object',
@@ -298,8 +298,8 @@ function registerTools(ctx, config) {
   }))
 
   ctx.tools.register(textTool({
-    name: 'memory_search',
-    description: 'Find durable notes saved by memory_save. Omit `query` to list the most recent notes. Matching is a case-insensitive substring over titles, tags, and note text.',
+    name: 'memory_capsule_search',
+    description: 'Find durable notes saved by memory_capsule_save. Omit `query` to list the most recent notes. Matching is a case-insensitive substring over titles, tags, and note text.',
     parameters: {
       type: 'object',
       additionalProperties: false,
@@ -357,14 +357,14 @@ function registerTools(ctx, config) {
   }))
 
   ctx.tools.register(textTool({
-    name: 'memory_read',
+    name: 'memory_capsule_read',
     description: 'Read one saved memory note in full by its id (or an unambiguous id prefix).',
     parameters: {
       type: 'object',
       additionalProperties: false,
       required: ['id'],
       properties: {
-        id: { type: 'string', description: 'The id shown in the memory index or by memory_search.' },
+        id: { type: 'string', description: 'The id shown in the memory index or by memory_capsule_search.' },
       },
     },
     outputSchema: {
@@ -400,7 +400,7 @@ function registerTools(ctx, config) {
   }))
 
   ctx.tools.register(textTool({
-    name: 'memory_delete',
+    name: 'memory_capsule_delete',
     description: 'Delete one saved memory note by its id. Use only when the user asks you to forget something.',
     parameters: {
       type: 'object',
